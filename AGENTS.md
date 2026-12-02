@@ -39,6 +39,14 @@ Legacy `docs/*.xml` files are not GRACE 4 state. If legacy GRACE 3 docs appear, 
 3. Locate active work through `.grace/changes/active/C-*`.
 4. Use file-local `LINKS:` fields and `START_BLOCK_` anchors to narrow code reads before loading whole files.
 
+## CI on demand
+
+- A push saves development state. Acceptance CI starts when a draft pull request is marked ready for review, or by explicit manual workflow dispatch.
+- For a PR opened directly as ready, or changed after its ready run, move it to draft and then mark it ready. Acceptance needs fresh evidence for the current PR head and base; an older or skipped run is not evidence.
+- For a manual run, choose a branch or tag pointing to the intended commit and verify the run SHA. A branch run alone does not establish that the current PR merge result passed.
+- Preserve existing checks, thresholds, required status checks, scheduled security, release publication, and specialized workflows. A merge does not start a second full CI run.
+- A newer eligible run cancels a superseded run in the same CI concurrency group.
+
 ## CLI Checks
 
 - `grace lint --path .` validates `.grace` grammar, projections, assertions, lifecycle locations, and scope overlaps.

@@ -4,6 +4,7 @@
     <Principle>Normative context, graph and verification projections are durable source of truth; explanatory documents cannot override them.</Principle>
     <Principle>Semantic anchors remain stable, attribute-free tags for modules, data flows, graph documents and verification entries.</Principle>
     <Principle>Approval, execution evidence, and applied lifecycle state are distinct. A planned or approved contract is not a passing test.</Principle>
+    <Principle>Acceptance CI is on demand: a pull request ready-for-review transition or manual dispatch selects the candidate; ordinary pushes, draft updates and merges do not trigger a repeat full CI. Preserve checks, security schedules and releases.</Principle>
   </Governance>
   <Architecture>
     <Principle>Build one target architecture directly: shared Rust transfer contracts, Kotlin platform ownership, and Compose user interfaces on the named platforms.</Principle>
